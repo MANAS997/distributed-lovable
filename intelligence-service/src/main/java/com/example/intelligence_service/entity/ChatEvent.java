@@ -1,5 +1,6 @@
 package com.example.intelligence_service.entity;
 
+import com.example.common_lib.enums.ChatEventStatus;
 import com.example.common_lib.enums.ChatEventType;
 import jakarta.persistence.*;
 import lombok.*;
@@ -37,4 +38,10 @@ public class ChatEvent {
 
     @Column(columnDefinition = "text")
     String metadata;
+    String sagaId;
+
+    @Enumerated(EnumType.STRING)
+//    @Column(nullable = false)
+    ChatEventStatus status;
+
 }

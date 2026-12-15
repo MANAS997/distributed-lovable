@@ -2,6 +2,7 @@ package com.example.workspace_service.security;
 
 
 import com.example.common_lib.security.JwtAuthFilter;
+import jakarta.servlet.DispatcherType;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -27,6 +28,8 @@ public class WorkspaceSecurityConfig {
                 .cors(Customizer.withDefaults())
                 .sessionManagement(sessionConfig -> sessionConfig.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
+                        .dispatcherTypeMatchers(DispatcherType.ASYNC).permitAll()
+                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
@@ -38,3 +41,5 @@ public class WorkspaceSecurityConfig {
         return httpSecurity.build();
     }
 }
+/*dispatch type: is used to forward the request form one resource to another resource internally, to avoid the whole filter chain because of permitAll*/
+/*DispatcherType is an enum provided by the jakarta.servlet API that identifies how an HTTP request is being dispatched by the Servlet container. It has five types: REQUEST (original client request), FORWARD (request internally forwarded to another resource), INCLUDE (another resource included in the current response), ERROR (request dispatched to an error handler), and ASYNC (asynchronous request dispatch). In Spring Security, we use DispatcherType to apply different authorization rules based on the type of dispatch. For example, .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll() allows error-dispatched requests to pass the authorization check without requiring separate authentication.*/
