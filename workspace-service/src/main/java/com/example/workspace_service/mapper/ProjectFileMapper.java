@@ -1,6 +1,7 @@
 package com.example.workspace_service.mapper;
 
-import com.example.workspace_service.dto.project.FileNode;
+import com.example.common_lib.dto.FileNode;
+
 import com.example.workspace_service.entity.ProjectFile;
 import org.mapstruct.Mapper;
 
