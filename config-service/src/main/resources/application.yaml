@@ -1,3 +1,10 @@
 spring:
   application:
     name: config-service
+  cloud:
+    config.server.git:
+      uri: https://github.com/MANAS997/lovable-configserver-
+      username: MANAS997
+      password: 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
+      default-label: main
+server.port: 8888
